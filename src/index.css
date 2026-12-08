@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #040609;
+  --color-panel: #090d14;
+  --color-elevated: #0f1624;
+  --color-border-slate: #162032;
+  --color-cyan-signal: #38bdf8;
+  --color-cobalt-signal: #2563eb;
+  --color-emerald-signal: #10b981;
+  --color-crimson-signal: #ef4444;
+  --color-ink: #f1f5f9;
+  --color-steel: #94a3b8;
+
+  --font-sans: "Fira Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #040609;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #040609;
+    color: #f1f5f9;
+    overflow-x: clip;
+  }
+
+  button,
+  [role="button"],
+  [role="tab"],
+  [role="switch"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.night-panel {
+  background-color: #090d14;
+  border: 1px solid #162032;
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.table-scroll-region {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  scrollbar-width: thin;
+  scrollbar-color: #243248 #06090f;
+}
+
+.table-scroll-region::-webkit-scrollbar,
+.night-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.table-scroll-region::-webkit-scrollbar-track,
+.night-scroll::-webkit-scrollbar-track {
+  background: #06090f;
+}
+
+.table-scroll-region::-webkit-scrollbar-thumb,
+.night-scroll::-webkit-scrollbar-thumb {
+  background-color: #243248;
+  border-radius: 3px;
+}
+
+.night-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #243248 #06090f;
+}
+
+/* Accessible tab underline (color + border shape, WCAG 1.4.1) */
+.night-tab {
+  position: relative;
+  padding-block: 6px;
+  padding-inline: 8px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: #94a3b8;
+  white-space: nowrap;
+  flex: none;
+  border-radius: 4px 4px 0 0;
+  transition-property: color, background-color;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.night-tab:hover {
+  color: #e2e8f0;
+  background-color: #0f1624;
+}
+
+.night-tab[aria-selected="true"] {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.night-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 2px;
+  inset-block-end: 0;
+  border-block-end: 2px solid #38bdf8;
+}
+
+/* Marquee animation paused on hover and disabled on reduced motion */
+@keyframes ticker-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-marquee 38s linear infinite;
+}
+
+.ticker-viewport:hover .ticker-track,
+.ticker-viewport:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Dual orbital core rings */
+@keyframes orb-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.orb-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orb-cw 22s linear infinite;
+}
+
+.orb-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orb-ccw 32s linear infinite;
+}
+
+/* Native top-layer modal */
+dialog.night-dialog {
+  margin: auto;
+  padding: 0;
+  background-color: #090d14;
+  color: #f1f5f9;
+  border: 1px solid #243248;
+  border-radius: 10px;
+  max-width: min(94vw, 520px);
+  width: 100%;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.8);
+}
+
+dialog.night-dialog::backdrop {
+  background-color: rgb(2 4 8 / 0.78);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track,
+  .orb-cw,
+  .orb-ccw {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
